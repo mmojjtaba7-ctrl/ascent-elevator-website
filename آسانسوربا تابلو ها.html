@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آستان صعود عارف | آسانسورهای لوکس</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .btn {
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Vazir', sans-serif;
+            display: inline-block;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b8962e);
+            color: #0a0a0a;
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+        .btn-outline:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+        section {
+            padding: 80px 0;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 10px 0;
+            transition: 0.3s;
+            background: rgba(8, 8, 8, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1a1a1a, #d4af37);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #0a0a0a;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #d4af37, #f5e18b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-size: 15px;
+            font-weight: 500;
+            color: #ddd;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            right: 0;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeUp 1.2s ease;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: #d4af37;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+            margin-bottom: 8px;
+        }
+        .hero-content h2 {
+            font-size: 34px;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+        .hero-content p {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FLOATING ELEVATOR ===== */
+        .floating-elevator {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            width: 95px;
+            height: 135px;
+            background: #161616;
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+            transition: 0.4s;
+            overflow: hidden;
+        }
+        .floating-elevator:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+        .elevator-door {
+            width: 70%;
+            height: 55%;
+            background: #222;
+            border: 2px solid #d4af37;
+            border-radius: 4px;
+            display: flex;
+            transition: 0.5s;
+            overflow: hidden;
+        }
+        .door-left,
+        .door-right {
+            width: 50%;
+            height: 100%;
+            background: #1e1e1e;
+            transition: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #d4af37;
+        }
+        .door-left {
+            transform-origin: right;
+        }
+        .door-right {
+            transform-origin: left;
+        }
+        .elevator-door.open .door-left {
+            transform: translateX(-100%);
+        }
+        .elevator-door.open .door-right {
+            transform: translateX(100%);
+        }
+        .elevator-light {
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .elevator-light.on {
+            background: #ffd966;
+            box-shadow: 0 0 25px #ffd966;
+        }
+        .floating-elevator .label {
+            font-size: 9px;
+            color: #d4af37;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: 20px;
+            padding: 24px 18px;
+            text-align: center;
+            transition: 0.4s;
+            backdrop-filter: blur(6px);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.08);
+        }
+        .service-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .service-card h3 {
+            color: #d4af37;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .service-card p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* ===== INTERACTIVE ===== */
+        .interactive-area {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.04);
+        }
+        .interactive-area img {
+            width: 100%;
+            display: block;
+            border-radius: 24px;
+        }
+        .hotspot {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: rgba(212, 175, 55, 0.8);
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #000;
+            font-weight: 700;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+            z-index: 5;
+        }
+        .hotspot:hover {
+            transform: translate(-50%, -50%) scale(1.25);
+            background: #d4af37;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.7);
+        }
+
+        /* ===== CATALOG ===== */
+        .catalog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .catalog-controls input,
+        .catalog-controls select {
+            padding: 12px 22px;
+            border-radius: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            outline: none;
+            min-width: 160px;
+        }
+        .catalog-controls input::placeholder {
+            color: #777;
+        }
+        .catalog-controls select option {
+            background: #1a1a1a;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: rgba(16, 16, 16, 0.8);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+        }
+        .product-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+        .product-card .info {
+            padding: 14px;
+        }
+        .product-card .info h4 {
+            color: #d4af37;
+            font-size: 17px;
+        }
+        .product-card .info p {
+            font-size: 13px;
+            color: #aaa;
+            margin: 4px 0;
+        }
+        .product-card .info .price {
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(212, 175, 55, 0.12);
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 30px;
+            margin-top: 4px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 28px;
+            text-align: center;
+        }
+        .stat-item {
+            background: rgba(20, 20, 20, 0.4);
+            padding: 28px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .stat-item .number {
+            font-size: 44px;
+            font-weight: 700;
+            color: #d4af37;
+        }
+        .stat-item .label {
+            color: #ccc;
+            font-size: 17px;
+            margin-top: 4px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            max-width: 540px;
+            margin: 30px auto 0;
+            background: rgba(20, 20, 20, 0.5);
+            padding: 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .contact-box input,
+        .contact-box select,
+        .contact-box textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: 1px solid #2a2a2a;
+            background: #111;
+            color: #fff;
+            margin-bottom: 14px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .contact-box input:focus,
+        .contact-box select:focus,
+        .contact-box textarea:focus {
+            border-color: #d4af37;
+        }
+        .contact-box textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+        .contact-info {
+            text-align: center;
+            font-size: 18px;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+        .contact-info span {
+            color: #fff;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #080808;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.06);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+        }
+        .footer-grid h4 {
+            color: #d4af37;
+            margin-bottom: 14px;
+            font-size: 19px;
+        }
+        .footer-grid ul {
+            list-style: none;
+        }
+        .footer-grid ul li {
+            margin-bottom: 7px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 28px;
+            color: #777;
+            font-size: 14px;
+        }
+        .footer-bottom span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        /* ===== THEME SELECTOR ===== */
+        .theme-selector {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .theme-selector .dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .theme-selector .dot:hover {
+            transform: scale(1.15);
+        }
+        .theme-selector .dot.active {
+            border-color: #fff;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-panel {
+            background: #181818;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 28px;
+            max-width: 480px;
+            width: 100%;
+            padding: 32px;
+            color: #f0f0f0;
+            animation: scaleIn 0.3s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        @keyframes scaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-panel .close-btn {
+            position: absolute;
+            top: 12px;
+            left: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #d4af37;
+            transition: 0.3s;
+        }
+        .modal-panel .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        .modal-panel h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-size: 26px;
+        }
+        .modal-panel .detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .modal-panel .detail strong {
+            color: #aaa;
+        }
+        .modal-panel .btn {
+            margin-top: 18px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                background: rgba(0, 0, 0, 0.96);
+                padding: 20px 0;
+                border-radius: 18px;
+                margin-top: 10px;
+                gap: 14px;
+            }
+            nav.open {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .hero-content h2 {
+                font-size: 26px;
+            }
+            .floating-elevator {
+                width: 75px;
+                height: 105px;
+                bottom: 18px;
+                left: 18px;
+            }
+            .floating-elevator .label {
+                font-size: 8px;
+            }
+            .theme-selector {
+                bottom: 18px;
+                right: 18px;
+                padding: 6px 12px;
+            }
+            .theme-selector .dot {
+                width: 20px;
+                height: 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .hero-content h2 {
+                font-size: 20px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-panel {
+                padding: 22px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 450px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">آستان صعود عارف</span>
+            </div>
+            <nav id="nav">
+                <a href="#home">خانه</a>
+                <a href="#services">خدمات</a>
+                <a href="#cabin">کابین</a>
+                <a href="#machine">موتورخانه</a>
+                <a href="#catalog">قطعات</a>
+                <a href="#projects">پروژه‌ها</a>
+                <a href="#design">طراحی</a>
+                <a href="#contact">تماس</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>آستان صعود عارف</h1>
+            <h2>یک صعود متفاوت و لوکس</h2>
+            <p>طراحی، اجرا، نوسازی و تأمین تجهیزات آسانسور با رویکردی مهندسی و مدرن.</p>
+            <div class="btn-group">
+                <a href="#cabin" class="btn btn-gold">ورود به کابین</a>
+                <a href="#catalog" class="btn btn-outline">مشاهده قطعات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FLOATING ELEVATOR ===== -->
+    <div class="floating-elevator" id="floatingElevator">
+        <div class="elevator-door" id="elevatorDoor">
+            <div class="door-left"></div>
+            <div class="door-right"></div>
+        </div>
+        <div class="elevator-light" id="elevatorLight"></div>
+        <span class="label">کلیک کنید</span>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">خدمات ما</div>
+            <div class="section-sub">ارائه‌دهنده کامل خدمات آسانسور</div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== CABIN INTERACTIVE ===== -->
+    <section id="cabin">
+        <div class="container">
+            <div class="section-title">کابین تعاملی</div>
+            <div class="section-sub">روی هر قسمت کلیک کنید تا مشخصات را ببینید</div>
+            <div class="interactive-area" id="cabinArea">
+                <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="کابین آسانسور لوکس" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MACHINE ROOM ===== -->
+    <section id="machine">
+        <div class="container">
+            <div class="section-title">موتورخانه</div>
+            <div class="section-sub">تجهیزات فنی و حرفه‌ای</div>
+            <div class="interactive-area" id="machineArea">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="موتورخانه آسانسور" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATALOG ===== -->
+    <section id="catalog">
+        <div class="container">
+            <div class="section-title">کاتالوگ قطعات</div>
+            <div class="section-sub">جستجو و فیلتر کنید</div>
+            <div class="catalog-controls">
+                <input type="text" id="searchInput" placeholder="جستجو..." />
+                <select id="categoryFilter"><option value="">همه دسته‌ها</option></select>
+                <select id="brandFilter"><option value="">همه برندها</option></select>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">پروژه‌های ما</div>
+            <div class="section-sub">برخی از اجراهای موفق</div>
+            <div class="products-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== DESIGN ===== -->
+    <section id="design">
+        <div class="container">
+            <div class="section-title">طراحی داخلی و بیرونی</div>
+            <div class="section-sub">انتخاب‌های لوکس برای ساختمان شما</div>
+            <div class="products-grid" id="designGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item"><div class="number" data-count="50">۰</div><div class="label">سال تجربه</div></div>
+                <div class="stat-item"><div class="number" data-count="10000">۰</div><div class="label">پروژه موفق</div></div>
+                <div class="stat-item"><div class="number" data-count="10000">۰</div><div class="label">سرویس آسانسور</div></div>
+                <div class="stat-item"><div class="number" data-count="100">۰</div><div class="label">٪ رضایت مشتریان</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container" style="text-align:center;">
+            <div class="section-title">تماس با ما</div>
+            <p style="font-size:20px; color:#ccc; max-width:600px; margin:0 auto 20px;">برای پروژه آسانسور خود مشاوره بگیرید</p>
+            <div class="contact-info">
+                📞 تماس: <span>۰۹۱۲ ۲۳۱۸۲۲۴</span>
+            </div>
+            <div class="btn-group" style="justify-content:center;gap:14px;flex-wrap:wrap;margin:20px 0;">
+                <a href="#" class="btn btn-gold">درخواست مشاوره</a>
+                <a href="#" class="btn btn-outline">تماس با ما</a>
+                <a href="#" class="btn btn-outline">استعلام قیمت</a>
+            </div>
+            <div class="contact-box">
+                <input type="text" placeholder="نام" />
+                <input type="text" placeholder="شماره تماس" />
+                <select>
+                    <option>نوع خدمات</option>
+                    <option>طراحی کابین</option>
+                    <option>نصب</option>
+                    <option>سرویس</option>
+                </select>
+                <textarea placeholder="توضیحات" rows="3"></textarea>
+                <button class="btn btn-gold" style="width:100%;">ارسال</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4>آستان صعود عارف</h4><ul><li>خدمات آسانسور</li><li>طراحی کابین</li><li>تأمین قطعات</li><li>سرویس و نگهداری</li></ul></div>
+                <div><h4>دسترسی سریع</h4><ul><li>خانه</li><li>خدمات</li><li>پروژه‌ها</li><li>تماس</li></ul></div>
+                <div><h4>تماس</h4><ul><li>تلفن: ۰۹۱۲ ۲۳۱۸۲۲۴</li><li>ایمیل: info@ascent.ir</li><li>آدرس: تهران، خیابان آزادی</li></ul></div>
+            </div>
+            <div class="footer-bottom">طراحی و توسعه سایت توسط <span>سلطان تبلیغ</span></div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-panel" id="modalPanel">
+            <span class="close-btn" id="modalClose">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ===== THEME SELECTOR ===== -->
+    <div class="theme-selector" id="themeSelector">
+        <div class="dot active" style="background:#d4af37;" data-theme="gold"></div>
+        <div class="dot" style="background:#1a2a3a;" data-theme="midnight"></div>
+        <div class="dot" style="background:#c0c0c0;" data-theme="silver"></div>
+        <div class="dot" style="background:#b8860b;" data-theme="luxury"></div>
+    </div>
+
+    <script>
+        // ================================================================
+        // DATA - محصولات کامل با عکس‌های واقعی
+        // ================================================================
+        const products = [{
+            id: 1,
+            name: 'موتور گیرلس بهران',
+            category: 'موتور',
+            brand: 'بهران',
+            model: 'MCK100 - ۸ نفره',
+            price: '۲۵۲,۰۰۰,۰۰۰ تومان',
+            image: 'https://kalleh.ir/wp-content/uploads/2022/01/elevator-motor.jpg',
+            description: 'موتور گیرلس مناسب آسانسورهای ۸ نفره با سرعت ۱ متر بر ثانیه، برند بهران.'
+        }, {
+            id: 2,
+            name: 'تابلو فرمان داتیس',
+            category: 'کنترل',
+            brand: 'داتیس',
+            model: 'با درایو زیما ۷.۳ کیلووات',
+            price: '۹۲,۰۰۰,۰۰۰ تومان',
+            image: 'https://kalleh.ir/wp-content/uploads/2022/01/elevator-control-panel.jpg',
+            description: 'تابلو فرمان پیشرفته با درایو زیما، مناسب برای آسانسورهای مدرن.'
+        }, {
+            id: 3,
+            name: 'درب کابین طلایی',
+            category: 'درب',
+            brand: 'کابین پلاس',
+            model: 'تلسکوپی استیل ۳۰۴ طلایی',
+            price: 'استعلام قیمت',
+            image: 'https://kalleh.ir/wp-content/uploads/2022/01/elevator-door.jpg',
+            description: 'درب کابین با روکش طلایی و شیشه‌ای، طراحی لوکس و مدرن.'
+        }, {
+            id: 4,
+            name: 'گاورنر ایمنی',
+            category: 'ایمنی',
+            brand: 'آسان شایان',
+            model: 'تک‌جهته ۱ متر بر ثانیه',
+            price: 'استعلام قیمت',
+            image: 'https://kalleh.ir/wp-content/uploads/2022/01/elevator-governor.jpg',
+            description: 'گاورنر سرعت برای ایمنی کامل آسانسور.'
+        }, {
+            id: 5,
+            name: 'پنل

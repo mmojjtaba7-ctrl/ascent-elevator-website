@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آستان صعود عارف | آسانسورهای لوکس</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        :root {
+            --bg:#0a0a0a; --surface:rgba(20,20,20,.68); --surface-strong:#161616;
+            --text:#f0f0f0; --muted:#aaa; --accent:#d4af37; --accent-2:#f5e18b;
+            --header:rgba(8,8,8,.84);
+        }
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background .4s, color .4s;
+        }
+        body::before {
+            content:'';
+            position:fixed;
+            inset:0;
+            z-index:-1;
+            pointer-events:none;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(212,175,55,.12), transparent 28%),
+                radial-gradient(circle at 88% 72%, rgba(70,110,180,.08), transparent 30%),
+                linear-gradient(135deg,var(--bg),#111 55%,var(--bg));
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .btn {
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Vazir', sans-serif;
+            display: inline-block;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b8962e);
+            color: #0a0a0a;
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+        .btn-outline:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+        section {
+            padding: 80px 0;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 10px 0;
+            transition: 0.3s;
+            background: var(--header);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1a1a1a, #d4af37);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #0a0a0a;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #d4af37, #f5e18b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-size: 15px;
+            font-weight: 500;
+            color: #ddd;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            right: 0;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeUp 1.2s ease;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: #d4af37;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+            margin-bottom: 8px;
+        }
+        .hero-content h2 {
+            font-size: 34px;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+        .hero-content p {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FLOATING ELEVATOR ===== */
+        .floating-elevator {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            width: 95px;
+            height: 135px;
+            background: var(--surface-strong);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+            transition: 0.4s;
+            overflow: hidden;
+        }
+        .floating-elevator:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+        .elevator-door {
+            width: 70%;
+            height: 55%;
+            background: #222;
+            border: 2px solid #d4af37;
+            border-radius: 4px;
+            display: flex;
+            transition: 0.5s;
+            overflow: hidden;
+        }
+        .door-left,
+        .door-right {
+            width: 50%;
+            height: 100%;
+            background: #1e1e1e;
+            transition: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #d4af37;
+        }
+        .door-left {
+            transform-origin: right;
+        }
+        .door-right {
+            transform-origin: left;
+        }
+        .elevator-door.open .door-left {
+            transform: translateX(-100%);
+        }
+        .elevator-door.open .door-right {
+            transform: translateX(100%);
+        }
+        .elevator-light {
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .elevator-light.on {
+            background: #ffd966;
+            box-shadow: 0 0 25px #ffd966;
+        }
+        .floating-elevator .label {
+            font-size: 9px;
+            color: #d4af37;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--surface);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: 20px;
+            padding: 24px 18px;
+            text-align: center;
+            transition: 0.4s;
+            backdrop-filter: blur(6px);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.08);
+        }
+        .service-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .service-card h3 {
+            color: #d4af37;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .service-card p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* ===== INTERACTIVE ===== */
+        .interactive-area {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.04);
+        }
+        .interactive-area img {
+            width: 100%;
+            display: block;
+            border-radius: 24px;
+        }
+        .hotspot {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: rgba(212, 175, 55, 0.8);
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #000;
+            font-weight: 700;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+            z-index: 5;
+        }
+        .hotspot:hover {
+            transform: translate(-50%, -50%) scale(1.25);
+            background: #d4af37;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.7);
+        }
+
+        /* ===== CATALOG ===== */
+        .catalog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .catalog-controls input,
+        .catalog-controls select {
+            padding: 12px 22px;
+            border-radius: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            outline: none;
+            min-width: 160px;
+        }
+        .catalog-controls input::placeholder {
+            color: #777;
+        }
+        .catalog-controls select option {
+            background: #1a1a1a;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--surface);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+        }
+        .product-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+        .product-card .info {
+            padding: 14px;
+        }
+        .product-card .info h4 {
+            color: #d4af37;
+            font-size: 17px;
+        }
+        .product-card .info p {
+            font-size: 13px;
+            color: #aaa;
+            margin: 4px 0;
+        }
+        .product-card .info .price {
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(212, 175, 55, 0.12);
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 30px;
+            margin-top: 4px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 28px;
+            text-align: center;
+        }
+        .stat-item {
+            background: rgba(20, 20, 20, 0.4);
+            padding: 28px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .stat-item .number {
+            font-size: 44px;
+            font-weight: 700;
+            color: #d4af37;
+        }
+        .stat-item .label {
+            color: #ccc;
+            font-size: 17px;
+            margin-top: 4px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            max-width: 540px;
+            margin: 30px auto 0;
+            background: rgba(20, 20, 20, 0.5);
+            padding: 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .contact-box input,
+        .contact-box select,
+        .contact-box textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: 1px solid #2a2a2a;
+            background: #111;
+            color: #fff;
+            margin-bottom: 14px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .contact-box input:focus,
+        .contact-box select:focus,
+        .contact-box textarea:focus {
+            border-color: #d4af37;
+        }
+        .contact-box textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+        .contact-info {
+            text-align: center;
+            font-size: 18px;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+        .contact-info span {
+            color: #fff;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #080808;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.06);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+        }
+        .footer-grid h4 {
+            color: #d4af37;
+            margin-bottom: 14px;
+            font-size: 19px;
+        }
+        .footer-grid ul {
+            list-style: none;
+        }
+        .footer-grid ul li {
+            margin-bottom: 7px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 28px;
+            color: #777;
+            font-size: 14px;
+        }
+        .footer-bottom span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        /* ===== THEME SELECTOR ===== */
+        .theme-selector {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .theme-selector .dot {
+            width:24px;height:24px;border-radius:50%;cursor:pointer;
+            border:2px solid transparent;padding:0;appearance:none;transition:.2s;
+        }
+        .theme-selector .dot:hover {
+            transform: scale(1.15);
+        }
+        .theme-selector .dot.active {
+            border-color: #fff;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-panel {
+            background: var(--surface-strong);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 28px;
+            max-width: 480px;
+            width: 100%;
+            padding: 32px;
+            color: #f0f0f0;
+            animation: scaleIn 0.3s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        @keyframes scaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-panel .close-btn {
+            position: absolute;
+            top: 12px;
+            left: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #d4af37;
+            transition: 0.3s;
+        }
+        .modal-panel .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        .modal-panel h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-size: 26px;
+        }
+        .modal-panel .detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .modal-panel .detail strong {
+            color: #aaa;
+        }
+        .modal-panel .btn {
+            margin-top: 18px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                background: rgba(0, 0, 0, 0.96);
+                padding: 20px 0;
+                border-radius: 18px;
+                margin-top: 10px;
+                gap: 14px;
+            }
+            nav.open {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .hero-content h2 {
+                font-size: 26px;
+            }
+            .floating-elevator {
+                width: 75px;
+                height: 105px;
+                bottom: 18px;
+                left: 18px;
+            }
+            .floating-elevator .label {
+                font-size: 8px;
+            }
+            .theme-selector {
+                bottom: 18px;
+                right: 18px;
+                padding: 6px 12px;
+            }
+            .theme-selector .dot {
+                width: 20px;
+                height: 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .hero-content h2 {
+                font-size: 20px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-panel {
+                padding: 22px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 450px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+/* ===== COMPANY DIRECTORY ===== */
+.directory-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);z-index:3000;display:none;align-items:center;justify-content:center;padding:18px}
+.directory-modal.show{display:flex}
+.directory-box{position:relative;width:min(1100px,96vw);max-height:90vh;overflow:hidden;background:var(--surface-strong);border:1px solid rgba(212,175,55,.28);border-radius:24px;box-shadow:0 25px 90px rgba(0,0,0,.55)}
+.directory-head{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.directory-head h2{flex:1;color:var(--accent);font-size:25px}
+.directory-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text);font-size:25px;cursor:pointer}
+.directory-tools{padding:16px 24px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.06)}
+.directory-search{flex:1;min-width:230px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;outline:none}
+.directory-search:focus{border-color:var(--accent)}
+.directory-count{padding:12px 15px;border-radius:14px;background:rgba(212,175,55,.1);color:var(--accent-2);font-size:14px}
+.company-list{padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:auto;max-height:58vh}
+.company-btn{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);color:var(--text);padding:13px 14px;border-radius:14px;text-align:right;cursor:pointer;font-family:inherit;transition:.2s;min-height:54px}
+.company-btn:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(212,175,55,.09);color:var(--accent-2)}
+.company-btn small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.company-detail{display:none;position:absolute;inset:0;background:var(--surface-strong);border-radius:24px;padding:28px;overflow:auto}
+.company-detail.show{display:block}
+.company-detail .back{margin-bottom:18px}
+.company-detail h3{font-size:28px;color:var(--accent);margin-bottom:18px}
+.company-detail ul{padding-right:22px;line-height:2.15;color:#ddd}
+.company-detail li{margin-bottom:4px}
+@media(max-width:900px){.company-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.company-list{grid-template-columns:1fr}.directory-head{padding:16px}.directory-tools,.company-list{padding:14px}.directory-box{max-height:94vh}.company-list{max-height:68vh}}
+
+
+.company-detail{padding:24px 28px}.company-category-title{font-size:15px;color:var(--muted);margin-bottom:12px}.company-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}.company-category-btn,.company-item-btn{font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);color:var(--text);border-radius:13px;padding:12px 14px;text-align:center;transition:.2s}.company-category-btn:hover,.company-category-btn.active{border-color:var(--accent);background:rgba(212,175,55,.12);color:var(--accent-2);transform:translateY(-1px)}.company-items-title{font-size:20px;color:var(--accent);font-weight:700;margin:8px 0 12px}.company-items-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.company-item-btn{text-align:right;min-height:52px}.company-item-btn:hover{border-color:var(--accent);color:var(--accent-2);background:rgba(212,175,55,.09)}.company-item-info{margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035);color:var(--muted);line-height:1.9}.company-item-info strong{color:var(--accent-2);font-size:17px}.empty-items{grid-column:1/-1;color:var(--muted);padding:20px;text-align:center}@media(max-width:700px){.company-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-items-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="company-modal-fix">
+/* پنجره اطلاعات شرکت: بزرگ، وسط صفحه و واکنش‌گرا */
+#companyModal,
+.company-modal,
+.modal-overlay{
+  align-items:center !important;
+  justify-content:center !important;
+  padding:24px !important;
+  box-sizing:border-box !important;
+}
+#companyModal .modal-content,
+.company-modal .modal-content,
+.modal-overlay .modal-content{
+  width:min(1100px, 92vw) !important;
+  max-width:1100px !important;
+  min-height:560px !important;
+  max-height:88vh !important;
+  height:auto !important;
+  overflow:auto !important;
+  margin:auto !important;
+  border-radius:24px !important;
+  box-sizing:border-box !important;
+}
+.company-window{
+  width:min(1100px,92vw);
+  max-height:88vh;
+  overflow:auto;
+  margin:auto;
+  border-radius:24px;
+  box-sizing:border-box;
+}
+.company-window .company-items,
+.company-window .model-grid,
+.company-window .category-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+.company-window .company-item,
+.company-window .model-card,
+.company-window .category-card{
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:700px){
+  #companyModal,
+  .company-modal,
+  .modal-overlay{padding:10px !important}
+  #companyModal .modal-content,
+  .company-modal .modal-content,
+  .modal-overlay .modal-content,
+  .company-window{
+    width:96vw !important;
+    max-height:92vh !important;
+    min-height:0 !important;
+    border-radius:18px !important;
+  }
+  .company-window .company-items,
+  .company-window .model-grid,
+  .company-window .category-grid{
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">آستان صعود عارف</span>
+            </div>
+            <nav id="nav">
+                <a href="#home">خانه</a>
+                <a href="#services">خدمات</a>
+                <a href="#" id="companiesBtn">شرکت‌ها و تابلوها</a>
+                <a href="#cabin">کابین</a>
+                <a href="#machine">موتورخانه</a>
+                <a href="#catalog">قطعات</a>
+                <a href="#projects">پروژه‌ها</a>
+                <a href="#design">طراحی</a>
+                <a href="#contact">تماس</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>آستان صعود عارف</h1>
+            <h2>یک صعود متفاوت و لوکس</h2>
+            <p>طراحی، اجرا، نوسازی و تأمین تجهیزات آسانسور با رویکردی مهندسی و مدرن.</p>
+            <div class="btn-group">
+                <a href="#cabin" class="btn btn-gold">ورود به کابین</a>
+                <a href="#catalog" class="btn btn-outline">مشاهده قطعات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FLOATING ELEVATOR ===== -->
+    <div class="floating-elevator" id="floatingElevator">
+        <div class="elevator-door" id="elevatorDoor">
+            <div class="door-left"></div>
+            <div class="door-right"></div>
+        </div>
+        <div class="elevator-light" id="elevatorLight"></div>
+        <span class="label">کلیک کنید</span>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">خدمات ما</div>
+            <div class="section-sub">ارائه‌دهنده کامل خدمات آسانسور</div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== CABIN INTERACTIVE ===== -->
+    <section id="cabin">
+        <div class="container">
+            <div class="section-title">کابین تعاملی</div>
+            <div class="section-sub">روی هر قسمت کلیک کنید تا مشخصات را ببینید</div>
+            <div class="interactive-area" id="cabinArea">
+                <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="کابین آسانسور لوکس" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MACHINE ROOM ===== -->
+    <section id="machine">
+        <div class="container">
+            <div class="section-title">موتورخانه</div>
+            <div class="section-sub">تجهیزات فنی و حرفه‌ای</div>
+            <div class="interactive-area" id="machineArea">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="موتورخانه آسانسور" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATALOG ===== -->
+    <section id="catalog">
+        <div class="container">
+            <div class="section-title">کاتالوگ قطعات</div>
+            <div class="section-sub">جستجو و فیلتر کنید</div>
+            <div class="catalog-controls">
+                <input type="text" id="searchInput" placeholder="جستجو..." />
+                <select id="categoryFilter"><option value="">همه دسته‌ها</option></select>
+                <select id="brandFilter"><option value="">همه برندها</option></select>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">پروژه‌های ما</div>
+            <div class="section-sub">برخی از اجراهای موفق</div>
+            <div class="products-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== DESIGN ===== -->
+    <section id="design">
+        <div class="container">
+            <div class="section-title">طراحی داخلی و بیرونی</div>
+            <div class="section-sub">انتخاب‌های لوکس برای ساختمان شما</div>
+            <div class="products-grid" id="designGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item"><div class="number" data-count="50">۰</div><div class="label">سال تجربه</div></div>
+                <div class="stat-item"><div class="number" data-count="10000">۰</div><div class="label">پروژه موفق</div></div>
+                <div class="stat-item"><div class="number" data-count="10000">۰</div><div class="label">سرویس آسانسور</div></div>
+                <div class="stat-item"><div class="number" data-count="100">۰</div><div class="label">٪ رضایت مشتریان</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container" style="text-align:center;">
+            <div class="section-title">تماس با ما</div>
+            <p style="font-size:20px; color:#ccc; max-width:600px; margin:0 auto 20px;">برای پروژه آسانسور خود مشاوره بگیرید</p>
+            <div class="contact-info">
+                📞 تماس: <span>۰۹۱۲ ۲۳۱۸۲۲۴</span>
+            </div>
+            <div class="btn-group" style="justify-content:center;gap:14px;flex-wrap:wrap;margin:20px 0;">
+                <a href="#" class="btn btn-gold">درخواست مشاوره</a>
+                <a href="#" class="btn btn-outline">تماس با ما</a>
+                <a href="#" class="btn btn-outline">استعلام قیمت</a>
+            </div>
+            <div class="contact-box">
+                <input type="text" placeholder="نام" />
+                <input type="text" placeholder="شماره تماس" />
+                <select>
+                    <option>نوع خدمات</option>
+                    <option>طراحی کابین</option>
+                    <option>نصب</option>
+                    <option>سرویس</option>
+                </select>
+                <textarea placeholder="توضیحات" rows="3"></textarea>
+                <button class="btn btn-gold" style="width:100%;">ارسال</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4>آستان صعود عارف</h4><ul><li>خدمات آسانسور</li><li>طراحی کابین</li><li>تأمین قطعات</li><li>سرویس و نگهداری</li></ul></div>
+                <div><h4>دسترسی سریع</h4><ul><li>خانه</li><li>خدمات</li><li>پروژه‌ها</li><li>تماس</li></ul></div>
+                <div><h4>تماس</h4><ul><li>تلفن: ۰۹۱۲ ۲۳۱۸۲۲۴</li><li>ایمیل: info@ascent.ir</li><li>آدرس: تهران، خیابان آزادی</li></ul></div>
+            </div>
+            <div class="footer-bottom">طراحی و توسعه سایت توسط <span>سلطان تبلیغ</span></div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-panel" id="modalPanel">
+            <span class="close-btn" id="modalClose">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ===== THEME SELECTOR ===== -->
+    <!-- Company Directory -->
+    <div class="directory-modal" id="directoryModal" aria-hidden="true">
+        <div class="directory-box" id="directoryBox">
+            <div class="directory-head">
+                <h2>فهرست شرکت‌ها و تابلوهای آسانسور</h2>
+                <button class="directory-close" id="directoryClose" aria-label="بستن">×</button>
+            </div>
+            <div class="directory-tools">
+                <input id="companySearch" class="directory-search" type="search" placeholder="نام شرکت یا مدل را جستجو کنید..." autocomplete="off">
+                <div class="directory-count" id="companyCount"></div>
+            </div>
+            <div class="company-list" id="companyList"></div>
+            <div class="company-detail" id="companyDetail">
+                <button class="btn btn-outline back" id="companyBack">← بازگشت به فهرست</button>
+                <h3 id="detailName"></h3>
+                <ul id="detailItems"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="theme-selector" id="themeSelector">
+        <button class="dot active" style="background:#d4af37" data-theme="gold" title="طلایی" aria-label="تم طلایی"></button>
+        <button class="dot" style="background:#1a2a3a" data-theme="midnight" title="شب" aria-label="تم شب"></button>
+        <button class="dot" style="background:#c0c0c0" data-theme="silver" title="نقره‌ای" aria-label="تم نقره‌ای"></button>
+        <button class="dot" style="background:#b8860b" data-theme="luxury" title="لوکس" aria-label="تم لوکس"></button>
+    </div>
+
+
+    <script>
+    // =========================
+    // سایت آسانسور - JavaScript
+    // =========================
+
+    const products = [
+      {id:1,name:'موتور گیرلس بهران',category:'موتور',brand:'بهران',model:'MCK100 - ۸ نفره',price:'استعلام قیمت',image:'https://kalleh.ir/wp-content/uploads/2022/01/elevator-motor.jpg',description:'موتور گیرلس مناسب آسانسورهای ۸ نفره.'},
+      {id:2,name:'تابلو فرمان داتیس',category:'کنترل',brand:'داتیس',model:'Light L100 / L200',price:'استعلام قیمت',image:'https://kalleh.ir/wp-content/uploads/2022/01/elevator-control-panel.jpg',description:'تابلو فرمان داتیس برای سیستم‌های مختلف آسانسور.'},
+      {id:3,name:'درب کابین طلایی',category:'درب',brand:'کابین پلاس',model:'تلسکوپی استیل ۳۰۴',price:'استعلام قیمت',image:'https://kalleh.ir/wp-content/uploads/2022/01/elevator-door.jpg',description:'درب کابین با طراحی لوکس و مدرن.'},
+      {id:4,name:'گاورنر ایمنی',category:'ایمنی',brand:'آسان شایان',model:'تک‌جهته',price:'استعلام قیمت',image:'https://kalleh.ir/wp-content/uploads/2022/01/elevator-governor.jpg',description:'گاورنر ایمنی آسانسور.'},
+      {id:5,name:'تابلو آریان',category:'کنترل',brand:'آریان',model:'SBT / HPMONT / YASKAWA',price:'استعلام قیمت',image:'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80',description:'انواع تابلوهای فرمان و سیستم‌های کنترلی.'},
+      {id:6,name:'تابلو پارس کنترل',category:'کنترل',brand:'Pars Control',model:'ARCODE MRL / 3VF',price:'استعلام قیمت',image:'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80',description:'تابلوهای MRL، گیرلس و Close Loop.'},
+      {id:7,name:'تابلو آتیس صنعت پویا',category:'کنترل',brand:'آتیس صنعت پویا',model:'Open Loop / Close Loop / MRL',price:'استعلام قیمت',image:'https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=900&q=80',description:'تابلوهای گیربکسی، گیرلس، MRL و هیدرولیک.'},
+      {id:8,name:'تابلو کرمد',category:'کنترل',brand:'کرمد',model:'Eco Kara / ADrive / HPMont',price:'استعلام قیمت',image:'https://images.unsplash.com/photo-1581091870620-fd1f2f6f0d3c?auto=format&fit=crop&w=900&q=80',description:'تابلوهای Eco Kara و سیستم‌های مختلف درایو.'}
+    ];
+
+    const services = [
+      ['طراحی آسانسور','طراحی و انتخاب تجهیزات متناسب با ساختمان','https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80'],
+      ['نصب و راه‌اندازی','اجرای استاندارد و راه‌اندازی سیستم کنترل','https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80'],
+      ['سرویس و نگهداری','عیب‌یابی، سرویس دوره‌ای و نگهداری','https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80'],
+      ['تأمین قطعات','تأمین موتور، تابلو، درب و تجهیزات آسانسور','https://images.unsplash.com/photo-1581093458791-9d42e3c2e8f5?auto=format&fit=crop&w=900&q=80']
+    ];
+
+    const serviceGrid=document.getElementById('servicesGrid');
+    if(serviceGrid){
+      serviceGrid.innerHTML=services.map(s=>`
+        <div class="service-card">
+          <img src="${s[2]}" alt="${s[0]}">
+          <h3>${s[0]}</h3><p>${s[1]}</p>
+        </div>`).join('');
+    }
+
+    const searchInput=document.getElementById('searchInput');
+    const categoryFilter=document.getElementById('categoryFilter');
+    const brandFilter=document.getElementById('brandFilter');
+    const productsGrid=document.getElementById('productsGrid');
+
+    [...new Set(products.map(p=>p.category))].forEach(v=>categoryFilter?.insertAdjacentHTML('beforeend',`<option value="${v}">${v}</option>`));
+    [...new Set(products.map(p=>p.brand))].forEach(v=>brandFilter?.insertAdjacentHTML('beforeend',`<option value="${v}">${v}</option>`));
+
+    function renderProducts(){
+      const q=(searchInput?.value||'').trim().toLowerCase();
+      const c=categoryFilter?.value||'';
+      const b=brandFilter?.value||'';
+      const list=products.filter(p=>
+        (!q || [p.name,p.brand,p.model,p.description,p.category].join(' ').toLowerCase().includes(q)) &&
+        (!c || p.category===c) && (!b || p.brand===b)
+      );
+      productsGrid.innerHTML=list.length?list.map(p=>`
+        <div class="product-card" data-id="${p.id}">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="info"><h4>${p.name}</h4><p>${p.brand} | ${p.model}</p><span class="price">${p.price}</span></div>
+        </div>`).join(''):'<p style="grid-column:1/-1;text-align:center;color:#aaa;padding:30px">موردی پیدا نشد.</p>';
+    }
+    [searchInput,categoryFilter,brandFilter].forEach(x=>x?.addEventListener('input',renderProducts));
+    [categoryFilter,brandFilter].forEach(x=>x?.addEventListener('change',renderProducts));
+    renderProducts();
+
+    // Modal
+    const overlay=document.getElementById('modalOverlay');
+    const modalContent=document.getElementById('modalContent');
+    function openProduct(id){
+      const p=products.find(x=>x.id===id); if(!p)return;
+      modalContent.innerHTML=`
+        <h2>${p.name}</h2>
+        <div class="detail"><strong>برند</strong><span>${p.brand}</span></div>
+        <div class="detail"><strong>مدل</strong><span>${p.model}</span></div>
+        <div class="detail"><strong>دسته</strong><span>${p.category}</span></div>
+        <div class="detail"><strong>قیمت</strong><span>${p.price}</span></div>
+        <p style="color:#bbb;line-height:2;margin-top:14px">${p.description}</p>
+        <button class="btn btn-gold" onclick="document.getElementById('modalOverlay').classList.remove('open')">بستن</button>`;
+      overlay.classList.add('open');
+    }
+    productsGrid?.addEventListener('click',e=>{
+      const card=e.target.closest('.product-card'); if(card)openProduct(Number(card.dataset.id));
+    });
+    document.getElementById('modalClose')?.addEventListener('click',()=>overlay.classList.remove('open'));
+    overlay?.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open')});
+
+    // Hamburger
+    document.getElementById('hamburger')?.addEventListener('click',()=>document.getElementById('nav')?.classList.toggle('open'));
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav')?.classList.remove('open')));
+
+    // Floating elevator
+    const floating=document.getElementById('floatingElevator');
+    const door=document.getElementById('elevatorDoor');
+    const light=document.getElementById('elevatorLight');
+    floating?.addEventListener('click',()=>{
+      door.classList.toggle('open'); light.classList.toggle('on');
+    });
+
+    // Stats
+    const statItems=document.querySelectorAll('.stat-item .number');
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting || entry.target.dataset.done)return;
+        entry.target.dataset.done='1';
+        const target=Number(entry.target.dataset.count||0), start=performance.now();
+        function tick(now){
+          const progress=Math.min((now-start)/1300,1);
+          entry.target.textContent=Math.floor(target*progress).toLocaleString('fa-IR');
+          if(progress<1)requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    },{threshold:.5});
+    statItems.forEach(x=>observer.observe(x));
+
+    // ===== تم‌های فعال =====
+
+    // ===== COMPANY DIRECTORY DATA =====
+    const companies = [
+      {name:'آریان آسانبر',items:['تابلوهای SBT، ARCO، HPMONT، ADVANCE، GEFRAN، YASKAWA، FUJI، ZIEHL-ABEGG','HP PLUS','SBT PRO / SBT Acomin','HPMONT','Advance ARPAK / ARIS','Yaskawa ProPlus','Gefran ADL ProPlus','تابلو هیدرولیک','Mahak، Micro Drive، Microlift، Naji، Gearless']},
+      {name:'داتیس',items:['Light L100 – 7.5kW','Light L200 – 7.5kW','Light L200 – 11kW','Light L200 – 15kW','UPS 1.2KVA / 1.8KVA','PG-i12','Extreme','L100: گیربکسی، Open Loop','L200: مدل پیشرفته‌تر','Extreme: گیرلس']},
+      {name:'آلتون آسانبر',items:['SL350','Compact Altex']},
+      {name:'پار / پار صنعت صعود',items:['Primat','Tron','Tron III','Hydropar','MEGA','HPMont']},
+      {name:'آرمان فراز پیمان',items:['QMA','LX','Faraz iStar','EC-16','EC-16R','Omega','Carcodec']},
+      {name:'سانا',items:['SANA','Sanik / UPS','ADO','لغو فرمان','کنترل طبقات با پالس']},
+      {name:'پایا کنترل',items:['HP Open Loop','iAstar Close Loop']},
+      {name:'عصر نوین کنترل',items:['NetLift','Hydraulic Classic','Home Lift','Hydro Plus','تابلو کششی','تابلو هیدرولیک']},
+      {name:'السا',items:['Lotus','HPMONT','UNIQUE','FRECON','تابلو هیدرولیک','Open Loop / Close Loop']},
+      {name:'پارس کنترل / پارس آسمان رو سپند',items:['ARCODE MRL','ARCODE MR','MR','3VF Close Loop','MRL','تابلو هیدرولیک','UPS','Expansion Board','Motor View Board','Gearless','Geared']},
+      {name:'کرمد / کرمداد',items:['Eco Kara','Arkel ADrive','HPMont','iAstar Gearless','UPS','دفترچه نصب','دفترچه کامل تابلو','نقشه سیم‌کشی']},
+      {name:'فرمند',items:['FLC16S','دفترچه نصب و راه‌اندازی']},
+      {name:'ماهک',items:['تابلو میکروپروسسوری','دو سرعته','Emergency Rescue','Collective Down','Collective Selective','Carcodec']},
+      {name:'آرمان صنعت کهربا',items:['تابلو گیربکسی','تابلو گیربکسی سفارشی','تابلو گیرلس','برد تابلو فرمان','ASK']},
+      {name:'آتیس صنعت پویا',items:['تابلو گیربکسی','تابلو گیرلس','تابلو MRL','تابلو هیدرولیک','Open Loop','Close Loop','دوسرعته','تک‌فاز','سه‌فاز']},
+      {name:'آسانور فرمان',items:['Close Loop','Gearless','Group Control','Yaskawa']},
+      {name:'گروه فنی مهندسی آرک',items:['تابلو فرمان میکروکنترلری','منوی فارسی','تابلو اتوماتیک']},
+      {name:'آرا فراز نوین / Ara Lift',items:['AFN','3VF','A Drive','Arkel','iStar','Open Loop','Close Loop']},
+      {name:'کاسپین آسانبر پارس',items:['تابلو فرمان آسانسور','سیستم نجات اضطراری']},
+      {name:'کنترل صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'گروه فنی مهندسی آرک',items:['تابلو فرمان میکروکنترلری','مدل تجاری مشخص پیدا نشد']},
+      {name:'بهسان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آرا فراز نوین / Ara Lift',items:['AFN','3VF','A Drive','Arkel','iStar']},
+      {name:'کنترل صعود',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'بهر و صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسانور فرمان',items:['Close Loop','Gearless','Group Control','Yaskawa']},
+      {name:'آریا صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پارس الکتریک',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'صنعت گستر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'تدبیر صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سروش کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسانبر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'اطلس',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آپادانا',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'همگام',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'مهسان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'مهرگان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'البرز کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آریا',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سامان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'رها',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آذین',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'نیکان',items:['دو سرعته','VVVF']},
+      {name:'سدید',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پرهام',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آتیس صنعت پویا',items:['گیربکسی','گیرلس','MRL','هیدرولیک','Open Loop','Close Loop','دوسرعته','تک‌فاز / سه‌فاز']},
+      {name:'آذر هما سیر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آرمان صنعت کهربا',items:['گیربکسی','گیربکسی سفارشی','گیرلس','برد تابلو فرمان','ASK']},
+      {name:'روان پارس',items:['تابلو میکروپروسسوری','کششی','گیرلس']},
+      {name:'تاپ کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پارکنترل',items:['کششی','گیربکسی','گیرلس','MRL']},
+      {name:'رایان ران آذر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پارلیفت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'تاپ‌لیفت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'کنترل‌سازان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'فراز کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'صعود کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پارس صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'فراز الکترونیک',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'کنترل آسانبر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آتیلا کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پارس تابلو',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سپهر کنترل',items:['دوسرعته','VVVF','گیربکسی','گیرلس']},
+      {name:'آریا کنترل',items:['مدل آسانسوری مشخص نیازمند بررسی']},
+      {name:'اکا کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'دنا کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سیگنال کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سنا برق فراز',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'ثمین رایان کنترل / آکو کنترل',items:['آکو کنترل','تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'رایان تابلو نوین آریا محک',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'تیراژه سپهر لیان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'تیوان صعود صنعت',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سبلان صعود آرتا پیشرو',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سوین آسانبر سهند',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سیما آسانبر مهرنگار یزد',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'رسام انرژی گستر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'رواج عرش داتیس',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'روانساز صعود توس پویش',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سامان کاران نوژان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'سایتال ایش تبریز',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'اطلس تک',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'اطلس فراز امین',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آلفا فناوری داتیس',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آرژان تابلو آریان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آریا کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص نیازمند بررسی']},
+      {name:'آذرفراز',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسانبر گیتا فراز آذر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسان شایان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسان سیر پدیده آسانبر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسانسور ۱۱۰',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آسیا رماش کامیـار',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آلتون آسانبر',items:['SL350','Compact Altex']},
+      {name:'آکا کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آریان تابلو آسمان',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'ارکان چی‌چست',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آرشیا آسانبر فراز',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'افرَند کالا سازه',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'افلاک پیمان غرب',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'البرز کنترل',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'ادمن طهماسبی',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آران تابلو',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آرمان پیشرو عدل (ADL)',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'آتیس صنعت پویا',items:['گیربکسی','گیرلس','MRL','هیدرولیک','Open Loop','Close Loop','دوسرعته','تک‌فاز / سه‌فاز']},
+      {name:'آذر هما سیر',items:['تابلو فرمان آسانسور','مدل تجاری مشخص پیدا نشد']},
+      {name:'پار صنعت صعود',items:['Primat','Tron','Tron III','Hydropar','MEGA','HPMont']},
+      {name:'کرمد / کرمداد',items:['Eco Kara','Arkel ADrive','HPMont','iAstar Gearless','UPS','دفترچه نصب','دفترچه کامل تابلو','نقشه سیم‌کشی']},
+      {name:'عصر نوین کنترل',items:['NetLift','Hydraulic Classic','Home Lift','Hydro Plus','کششی','هیدرولیک']},
+      {name:'آرمان صنعت کهربا',items:['گیربکسی','گیربکسی سفارشی','گیرلس','برد تابلو فرمان','ASK']},
+      {name:'پارس آسمان رو سپند / Pars Control',items:['ARCODE MRL','ARCODE MR','MR','3VF Close Loop','MRL','هیدرولیک','UPS','Expansion Board','Motor View Board','Gearless','Geared']},
+      {name:'داتیس',items:['Light L100 – 7.5kW','Light L200 – 7.5kW','Light L200 – 11kW','Light L200 – 15kW','UPS 1.2KVA','UPS 1.8KVA','PG-i12','Extreme','L100: گیربکسی / Open Loop','L200: مدل پیشرفته‌تر','Extreme: گیرلس']}
+    ];
+
+    const directoryModal=document.getElementById('directoryModal');
+    const companyList=document.getElementById('companyList');
+    const companySearch=document.getElementById('companySearch');
+    const companyCount=document.getElementById('companyCount');
+    const companyDetail=document.getElementById('companyDetail');
+    const detailName=document.getElementById('detailName');
+    const detailItems=document.getElementById('detailItems');
+    const companiesBtn=document.getElementById('companiesBtn');
+    const directoryTools=document.querySelector('.directory-tools');
+
+    const normalize=s=>String(s||'').toLowerCase();
+    const categoryRules=[
+      ['هیدرولیک',['هیدرولیک','hydraulic','hydro']],['گیرلس',['گیرلس','gearless']],['گیربکسی',['گیربکسی','geared']],['MRL',['mrl']],['کششی',['کششی','traction']],['Close Loop',['close loop','closeloop']],['Open Loop',['open loop','openloop']],['VVVF / 3VF',['vvvf','3vf']],['دو سرعته',['دو سرعته','دوسرعته','two speed']],['تک‌فاز / سه‌فاز',['تک‌فاز','سه‌فاز','single phase','three phase']],['UPS / نجات اضطراری',['ups','emergency rescue','نجات اضطراری']],['برد و قطعات',['برد','board','expansion','motor view']],['دفترچه و نقشه',['دفترچه','نقشه سیم‌کشی']],['مدل‌ها و تابلوها',[]]
+    ];
+    function getCategories(c){const cats=[];c.items.forEach(item=>{const n=normalize(item);categoryRules.forEach(([cat,keys])=>{if(keys.length&&keys.some(k=>n.includes(normalize(k)))&&!cats.includes(cat))cats.push(cat)})});if(!cats.length)cats.push('مدل‌ها و تابلوها');return cats}
+    function itemsForCategory(c,cat){if(cat==='مدل‌ها و تابلوها')return c.items;const rule=categoryRules.find(x=>x[0]===cat);return c.items.filter(item=>rule&&rule[1].some(k=>normalize(item).includes(normalize(k))))}
+    function renderCompanies(term=''){const q=term.trim().toLowerCase();const list=companies.filter(c=>(c.name+' '+c.items.join(' ')).toLowerCase().includes(q));companyCount.textContent=`${list.length} شرکت از ${companies.length}`;companyList.innerHTML=list.map(c=>{const i=companies.indexOf(c);return `<button class="company-btn" data-company="${i}">${c.name}<small>${getCategories(c).slice(0,3).join(' • ')}</small></button>`}).join('')||'<div style="grid-column:1/-1;text-align:center;color:#aaa;padding:30px">موردی پیدا نشد.</div>'}
+    function openDirectory(){directoryModal.classList.add('show');directoryModal.setAttribute('aria-hidden','false');companyDetail.classList.remove('show');companyList.style.display='grid';directoryTools.style.display='flex';renderCompanies(companySearch.value);setTimeout(()=>companySearch.focus(),80)}
+    function closeDirectory(){directoryModal.classList.remove('show');directoryModal.setAttribute('aria-hidden','true')}
+    function showCompany(c){detailName.textContent=c.name;const cats=getCategories(c),first=cats[0];detailItems.innerHTML=`<div class="company-category-title">دسته‌بندی‌های ${c.name}</div><div class="company-category-grid">${cats.map(cat=>`<button class="company-category-btn ${cat===first?'active':''}" data-cat="${cat}">${cat}</button>`).join('')}</div><div class="company-items-title" id="selectedCategoryTitle">${first}</div><div class="company-items-grid" id="companyItemsGrid"></div><div class="company-item-info" id="companyItemInfo">یک مدل یا مورد را انتخاب کنید تا اطلاعات ثبت‌شده آن نمایش داده شود.</div>`;renderCategory(c,first);companyList.style.display='none';directoryTools.style.display='none';companyDetail.classList.add('show')}
+    function renderCategory(c,cat){const grid=document.getElementById('companyItemsGrid'),title=document.getElementById('selectedCategoryTitle'),info=document.getElementById('companyItemInfo');if(!grid)return;const items=itemsForCategory(c,cat);title.textContent=cat;grid.innerHTML=items.length?items.map(x=>`<button class="company-item-btn" data-item-index="${c.items.indexOf(x)}">${x}</button>`).join(''):'<div class="empty-items">برای این دسته مورد ثبت‌شده‌ای در داده فعلی وجود ندارد.</div>';info.textContent='یک مدل یا مورد را انتخاب کنید تا اطلاعات ثبت‌شده آن نمایش داده شود.'}
+    companiesBtn?.addEventListener('click',e=>{e.preventDefault();openDirectory()});document.getElementById('directoryClose')?.addEventListener('click',closeDirectory);directoryModal?.addEventListener('click',e=>{if(e.target===directoryModal)closeDirectory()});companySearch?.addEventListener('input',()=>renderCompanies(companySearch.value));companyList?.addEventListener('click',e=>{const btn=e.target.closest('.company-btn');if(btn)showCompany(companies[Number(btn.dataset.company)])});companyDetail?.addEventListener('click',e=>{const cat=e.target.closest('.company-category-btn');if(cat){document.querySelectorAll('.company-category-btn').forEach(x=>x.classList.remove('active'));cat.classList.add('active');const c=companies.find(x=>x.name===detailName.textContent);if(c)renderCategory(c,cat.dataset.cat);return}const item=e.target.closest('.company-item-btn');if(item){const c=companies.find(x=>x.name===detailName.textContent),value=c?.items[Number(item.dataset.itemIndex)]||'',info=document.getElementById('companyItemInfo');if(info)info.innerHTML=`<strong>${value}</strong><br><span>این مورد در فهرست فعلی ${c.name} ثبت شده است. مشخصات فنی کامل فقط در صورت اضافه شدن منبع فنی همان مدل نمایش داده می‌شود.</span>`}});document.getElementById('companyBack')?.addEventListener('click',()=>{companyDetail.classList.remove('show');companyList.style.display='grid';directoryTools.style.display='flex'});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&directoryModal.classList.contains('show'))closeDirectory()});renderCompanies();
+    const themes={
+      gold:{bg:'#0a0a0a',surface:'rgba(20,20,20,.68)',strong:'#161616',text:'#f0f0f0',muted:'#aaa',accent:'#d4af37',accent2:'#f5e18b',header:'rgba(8,8,8,.84)'},
+      midnight:{bg:'#07111d',surface:'rgba(13,29,45,.74)',strong:'#0d1d2d',text:'#eef6ff',muted:'#a9bfd3',accent:'#69b7ff',accent2:'#bfe3ff',header:'rgba(5,15,25,.88)'},
+      silver:{bg:'#111315',surface:'rgba(38,41,45,.74)',strong:'#202328',text:'#f4f5f6',muted:'#b9bec4',accent:'#d6d9dd',accent2:'#fff',header:'rgba(15,17,19,.9)'},
+      luxury:{bg:'#120b03',surface:'rgba(35,22,7,.76)',strong:'#211505',text:'#fff4dc',muted:'#cbb89a',accent:'#e0a62b',accent2:'#ffe7a3',header:'rgba(18,10,2,.9)'}
+    };
+
+    function applyTheme(name,save=true){
+      const t=themes[name]||themes.gold, r=document.documentElement;
+      r.style.setProperty('--bg',t.bg); r.style.setProperty('--surface',t.surface);
+      r.style.setProperty('--surface-strong',t.strong); r.style.setProperty('--text',t.text);
+      r.style.setProperty('--muted',t.muted); r.style.setProperty('--accent',t.accent);
+      r.style.setProperty('--accent-2',t.accent2); r.style.setProperty('--header',t.header);
+
+      let st=document.getElementById('themeDynamic');
+      if(!st){st=document.createElement('style');st.id='themeDynamic';document.head.appendChild(st)}
+      st.textContent=`
+        .section-title,.service-card h3,.product-card .info h4,.contact-info,.footer-grid h4,.footer-bottom span,.hero-content h1{color:${t.accent}!important}
+        .section-title::after{background:${t.accent}!important}
+        .btn-gold{background:linear-gradient(135deg,${t.accent},${t.accent2})!important;color:${t.bg}!important}
+        .btn-outline{border-color:${t.accent}!important;color:${t.accent}!important}
+        .btn-outline:hover{background:${t.accent}!important;color:${t.bg}!important}
+        .logo-icon{background:linear-gradient(135deg,${t.strong},${t.accent})!important}
+        nav a:hover{color:${t.accent}!important}
+        .product-card:hover,.service-card:hover{border-color:${t.accent}!important}
+        .theme-selector .dot.active{border-color:#fff!important;box-shadow:0 0 0 3px ${t.accent}66!important}
+      `;
+      document.querySelectorAll('#themeSelector .dot').forEach(d=>d.classList.toggle('active',d.dataset.theme===name));
+      if(save)localStorage.setItem('ascent-theme',name);
+    }
+
+    document.querySelectorAll('#themeSelector .dot').forEach(dot=>dot.addEventListener('click',()=>applyTheme(dot.dataset.theme)));
+    applyTheme(localStorage.getItem('ascent-theme')||'gold',false);
+    </script>
+
+<script id="large-company-window">
+(function(){
+  const data = {
+    "آریان آسانبر": {
+      "تابلوها و مدل‌ها": [
+        "SBT","ARCO","HPMONT","ADVANCE","GEFRAN","YASKAWA","FUJI","ZIEHL-ABEGG",
+        "HP PLUS","SBT PRO","SBT Acomin","Advance ARPAK","Advance ARIS",
+        "Yaskawa ProPlus","Gefran ADL ProPlus","Mahak","Micro Drive","Microlift",
+        "Naji","Gearless"
+      ],
+      "نوع سیستم": ["کششی","گیربکسی","گیرلس","MRL","هیدرولیک"],
+      "نوع کنترل": ["Open Loop","Close Loop","VVVF","دو سرعته"],
+      "مدارک": ["دفترچه","نقشه سیم‌کشی","پارامترها","خطاها","کاتالوگ"]
+    }
+  };
+
+  function makeModal(){
+    if(document.getElementById("bigCompanyModal")) return document.getElementById("bigCompanyModal");
+    const el=document.createElement("div");
+    el.id="bigCompanyModal";
+    el.className="modal-overlay company-modal";
+    el.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);display:none;";
+    el.innerHTML=`
+      <div class="company-window" role="dialog" aria-modal="true">
+        <div style="position:sticky;top:0;z-index:2;padding:20px 22px;background:var(--card-bg,#fff);border-bottom:1px solid rgba(128,128,128,.18);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div id="bigCompanyTitle" style="font-size:25px;font-weight:800;">شرکت</div>
+            <div id="bigCompanySub" style="opacity:.7;margin-top:5px;">انتخاب دسته یا مدل</div>
+          </div>
+          <button id="bigCompanyClose" type="button" style="border:0;border-radius:12px;width:44px;height:44px;font-size:25px;cursor:pointer;background:rgba(128,128,128,.13);">×</button>
+        </div>
+        <div style="padding:22px;">
+          <div id="bigCompanyBody"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+    el.addEventListener("click",e=>{if(e.target===el) closeModal();});
+    el.querySelector("#bigCompanyClose").onclick=closeModal;
+    return el;
+  }
+
+  function closeModal(){
+    const m=document.getElementById("bigCompanyModal");
+    if(m) m.style.display="none";
+  }
+
+  function openCompany(name){
+    const m=makeModal(), body=m.querySelector("#bigCompanyBody");
+    const info=data[name] || {
+      "تابلوها و مدل‌ها":["اطلاعات این شرکت هنوز به بانک اطلاعاتی اضافه نشده است."]
+    };
+    m.querySelector("#bigCompanyTitle").textContent=name;
+    m.querySelector("#bigCompanySub").textContent="دسته‌بندی، مدل‌ها و مدارک";
+    body.innerHTML=Object.entries(info).map(([cat,items])=>`
+      <section style="margin-bottom:26px;">
+        <h3 style="margin:0 0 13px;font-size:19px;">${cat}</h3>
+        <div class="company-items">
+          ${items.map(x=>`
+            <button type="button" class="company-item" data-item="${x}"
+              style="padding:16px;border:1px solid rgba(128,128,128,.22);border-radius:15px;background:var(--card-bg,#fff);cursor:pointer;text-align:right;font-weight:700;">
+              ${x}
+            </button>`).join("")}
+        </div>
+      </section>`).join("");
+    body.querySelectorAll("[data-item]").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const item=btn.dataset.item;
+        const old=document.getElementById("itemInfo");
+        if(old) old.remove();
+        const box=document.createElement("div");
+        box.id="itemInfo";
+        box.style.cssText="margin-top:20px;padding:20px;border-radius:18px;background:rgba(128,128,128,.10);line-height:1.9;";
+        box.innerHTML=`<strong>${item}</strong><br><span style="opacity:.75">اطلاعات فنی، پارامترها، خطاها و مدارک این مورد در این بخش نمایش داده می‌شود. موارد تأییدنشده به‌صورت حدس وارد نمی‌شوند.</span>`;
+        body.appendChild(box);
+        box.scrollIntoView({behavior:"smooth",block:"nearest"});
+      });
+    });
+    m.style.display="flex";
+  }
+
+  // Expose for existing company buttons.
+  window.openCompanyInfo = openCompany;
+
+  // Intercept buttons/links containing آریان آسانبر.
+  document.addEventListener("click",function(e){
+    const target=e.target.closest("button,a,[role='button']");
+    if(!target) return;
+    const txt=(target.textContent||"").replace(/\s+/g," ").trim();
+    if(txt.includes("آریان آسانبر")){
+      e.preventDefault();
+      e.stopPropagation();
+      openCompany("آریان آسانبر");
+    }
+  },true);
+
+  document.addEventListener("keydown",e=>{if(e.key==="Escape") closeModal();});
+})();
+</script>
+
+
+<style id="site-protection-css">
+/* محافظت در برابر کپی معمولی */
+body{user-select:none;-webkit-user-select:none;}
+input,textarea,select{user-select:text;-webkit-user-select:text;}
+</style>
+
+<script id="site-protection">
+(function(){
+  // جلوگیری از عملیات کپی/ذخیره و منوی راست‌کلیک در استفاده عادی
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('selectstart', e => {
+    if (!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) e.preventDefault();
+  });
+  document.addEventListener('dragstart', e => e.preventDefault());
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('keydown', function(e){
+    const k=(e.key||'').toLowerCase();
+    const ctrl=e.ctrlKey||e.metaKey;
+    if (e.key==='F12' ||
+        (ctrl && ['u','s','c'].includes(k)) ||
+        (ctrl && e.shiftKey && ['i','j','c'].includes(k))) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>
